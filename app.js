@@ -27,6 +27,18 @@ const STORE_KEYS = {
 // ----- DEFAULT POSTS (research-facing, recruiter-friendly) -----
 const DEFAULT_POSTS = [
   {
+    id: 'p10',
+    author: 'Al Muqshith Shifan',
+    role: 'Graduate Showcase 2026 · Best Overall',
+    time: 'Dec 2026',
+    content: "Our lab came home with Best Overall (General Stream) at the Ontario Tech Graduate Showcase 2026. 🏆\n\nHonestly, I wasn't going to enter. Kevin and the rest of the lab kept pushing me until I did, and I'm really glad they did.\n\nThe prep was the best part. Weeks of talking, laughing and tearing apart each other's posters until every one of them got better. The UXID Lab and the Code & Sorcery Lab are full of people who make your work better just by being around it.\n\nSo this isn't only my win. It's a win for our lab. The whole time, I was hoping someone else from our lab would take it. Funny thing: they said the exact same thing about me.\n\nMy poster was AFTERSTATE, a benchmark that asks a simple question: does your LLM NPC remember how the player felt? Across 219 conversations, NPC memory kept fewer feelings than facts, and simply telling the memory to keep feelings brought back 7.6 points more, at the same memory size (early results).\n\nThank you to Loutfouz Zaman, Cristiano Politowski, Ali Neshati and Usman Mohammad for the support, and to my co-author Kevin Christopher Chua, for not letting me sit this one out.",
+    image: 'assets/showcase26.webp',
+    imageAlt: 'AL Shifan holding the Graduate Showcase 2026 General Stream Best Overall certificate beside his AFTERSTATE poster',
+    link: 'assets/afterstate-poster.webp',
+    linkLabel: 'See the Poster',
+    tags: '#GraduateShowcase #AFTERSTATE #GameAI #LLM #NPC #OntarioTech',
+  },
+  {
     id: 'p9',
     author: 'Al Muqshith Shifan',
     role: 'CASCON 2026 · Poster',
@@ -253,7 +265,7 @@ function renderPosts() {
         </div>
         ${p.image ? `<img class="feed-img" src="${escapeAttr(p.image)}" width="1000" height="750" alt="${escapeAttr(p.imageAlt || '')}" loading="lazy">` : ''}
         <p class="feed-content">${escapeHtml(p.content)}</p>
-        ${p.link ? `<a class="btn btn-sm feed-link" href="${escapeAttr(p.link)}" target="_blank" rel="noopener"><i class="fab ${/linkedin\.com/.test(p.link) ? 'fa-linkedin-in' : 'fa-youtube'}" aria-hidden="true"></i> ${escapeHtml(p.linkLabel || 'Open Link')}</a>` : ''}
+        ${p.link ? `<a class="btn btn-sm feed-link" href="${escapeAttr(p.link)}" target="_blank" rel="noopener"><i class="${/linkedin\.com/.test(p.link) ? 'fab fa-linkedin-in' : /youtu/.test(p.link) ? 'fab fa-youtube' : 'fas fa-image'}" aria-hidden="true"></i> ${escapeHtml(p.linkLabel || 'Open Link')}</a>` : ''}
         <div class="feed-tags">${escapeHtml(p.tags)}</div>
       </div>
       <div class="admin-row">
