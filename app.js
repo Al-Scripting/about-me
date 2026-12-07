@@ -512,7 +512,7 @@ function initTerminal() {
       : `cat: ${a || ''}: no such file. Try: cat skills`,
     readme: (a) => { const r = REPOS[(a || '').toLowerCase()]; if (!r) return 'readme: which one? ridge, peak, or fathom'; openReadme(r); return 'Opening ' + r + '…'; },
     ping: () => 'PING github.com: 64 bytes from Code-SorceryLab: time=1 ms\n--- 1 packet sent, 0% loss. The lab is up.',
-    neofetch: () => 'al@sorcery\n----------\nOS: Ontario Tech University\nShell: Code & Sorcery Lab\nUptime: since 2016\nPackages: AFTERSTATE, PEAK, RIDGE, ROGUE, TAST, RAVEN, FATHOM, RAZE\nNetwork: P4 · Tofino · CCNA\nCPU: PPO, 4 persona heads',
+    neofetch: () => 'al@sorcery\n----------\nOS: Ontario Tech University\nShell: Code & Sorcery Lab\nUptime: since 2016\nPackages: AFTERSTATE, PEAK, RIDGE, ROGUE, TAST, RAVEN, STRATA, FATHOM, RAZE\nNetwork: P4 · Tofino · CCNA\nCPU: PPO, 4 persona heads',
     contact: () => 'Email: almuqshith.shifan@gmail.com\nLinkedIn: /in/al-mohamed-shifan-5266b924b\nGitHub: Al-Scripting\nScholar: scholar.google.ca/citations?user=0OwX660AAAAJ',
     motion: (a) => { const still = document.documentElement.classList.contains('still'); if ((a === 'off') !== still) document.getElementById('motion-toggle').click(); return a === 'off' ? 'Motion paused.' : 'Motion playing.'; },
     clear: () => { out.textContent = ''; return null; },
